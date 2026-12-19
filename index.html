@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FocusFlow is a simple task planner that helps you stay organised.">
+  <title>FocusFlow — Simple Task Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FocusFlow home"><span class="brand-mark">F</span> FocusFlow</a>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make room for<br><span>what matters.</span></h1>
+      <p class="subtitle">A little progress every day adds up. Write it down, then make it happen.</p>
+    </section>
+
+    <section class="planner" aria-label="Task planner">
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" type="text" maxlength="100" placeholder="What needs to get done?" autocomplete="off" required>
+        <button type="submit">Add task <span aria-hidden="true">＋</span></button>
+      </form>
+
+      <div class="summary">
+        <div><strong id="remaining-count">0</strong><span> tasks left</span></div>
+        <div class="progress-track" aria-label="Task completion progress"><div id="progress-fill"></div></div>
+        <span id="progress-label">0% complete</span>
+      </div>
+
+      <div class="list-heading">
+        <h2>Your tasks</h2>
+        <button id="clear-completed" class="text-button" type="button">Clear completed</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="active" type="button">Active</button>
+        <button class="filter" data-filter="completed" type="button">Completed</button>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state">Nothing here yet. Add your first task above ✨</p>
+    </section>
+
+    <footer>Small steps. Real progress. <span>✦</span></footer>
+  </main>
+</body>
+</html>
